@@ -33,7 +33,6 @@ AI 编码工具正在从“个人提效插件”演进为“团队级研发基�
 
 2. **补充型工具**
    - **GitHub Copilot** 适合作为大规模铺开的“基础款”，尤其适合已深度使用 GitHub 生态的团队。
-   - **Windsurf / JetBrains AI Assistant / Continue / Cline** 更适合在特定 IDE、特定流程或特定安全策略下作为补充方案。
 
 3. **落地原则**
    - 不建议“一刀切”地要求全员统一用同一工具；
@@ -139,10 +138,6 @@ AI 编码工具正在从“个人提效插件”演进为“团队级研发基�
 - Claude Code
 - Trae
 - GitHub Copilot
-- Windsurf
-- JetBrains AI Assistant
-- Continue
-- Cline
 
 ### 5.2 对比总表
 
@@ -152,10 +147,6 @@ AI 编码工具正在从“个人提效插件”演进为“团队级研发基�
 | Claude Code | 终端/Agent 式编码工具 | 中到高 | 资深开发、脚本化修改、仓库级任务、自动化执行 | 中到高 | 中到高，取决于接入方式与企业控制 | 擅长复杂任务分解、跨文件修改、终端协作强 | 对命令行和工程能力要求较高；不适合纯初学者 |
 | Trae | AI IDE / 协作型工具 | 低到中 | 中文团队、快速上手、通用开发协作 | 中 | 中，需重点核对企业能力与数据边界 | 中文体验友好、上手快、适合推广试点 | 大型复杂仓库和深度工程自动化能力需实测 |
 | GitHub Copilot | IDE 插件/平台服务 | 低 | 代码补全、轻问答、通用开发 | 中 | 高，企业版治理能力较成熟 | 部署广、生态成熟、学习成本低 | 仓库级深度编辑与 Agent 能力相对一般 |
-| Windsurf | AI IDE | 中 | 全流程开发、代码探索、Agent 协作 | 中 | 中，企业能力需核实 | 对话与编辑联动自然，体验现代 | 团队管理和大规模落地成熟度需验证 |
-| JetBrains AI Assistant | JetBrains 插件 | 低到中 | JetBrains 用户的智能辅助、问答、补全 | 中 | 中到高，取决于 JetBrains 方案 | 对 JetBrains 用户迁移成本低 | Agent 能力、跨文件自动执行能力相对有限 |
-| Continue | 开源插件 | 中 | 强调可配置、模型自选、私有化接入 | 低到中 | 高，可自建与自控 | 开源、灵活、适合平台团队二次定制 | 需要配置与维护，普通研发上手成本更高 |
-| Cline | VS Code 插件/Agent | 中到高 | 强 Agent 工作流、结合自有模型 API | 中到高 | 中到高，取决于模型与接入方式 | 自主执行能力强、模型灵活 | Token 消耗可能较高；配置和治理复杂 |
 
 ### 5.3 价格明细补充
 
@@ -168,15 +159,11 @@ AI 编码工具正在从“个人提效插件”演进为“团队级研发基�
 | Claude Code | 通常随 Claude Pro / Max 使用：Pro $20/月，Max 5x $100/月，Max 20x $200/月 | Team 标准席位 $25/人/月或年付 $20/人/月；Premium 席位 $125/人/月或年付 $100/人/月；Enterprise 为 $20/席位 + API 用量 | 使用 Anthropic API 时，Sonnet 4.6 约 $3/百万输入 Token、$15/百万输出 Token；官方文档给出的团队均值约 $100~200/人/月 | 必须同时评估订阅与模型调用成本；自动化任务多时成本上升明显 |
 | Trae | 个人版 ¥0 | 企业基础版 ¥49/席/月，1 人起购；企业团队版 ¥99/席/月，1 人起购；企业旗舰版 ¥199/席/月，10 人起购 | 基础版含 30M 会话 Tokens + 10M 补全 Tokens；团队版含 40M + 20M；旗舰版含 50M + 40M | 官网公开价已较明确，适合中文团队试点；采购前继续确认数据边界、审计、知识库和 CLI 能力范围 |
 | GitHub Copilot | Free 免费；Pro $10/月；Pro+ $39/月 | Business $19/人/月；Enterprise $39/人/月 | 超出包含的 premium requests 后，可按 $0.04/次购买额外请求 | 价格透明，适合标准化大规模铺开 |
-| Windsurf | Free 免费；Pro $20/月；Max $200/月 | Teams $40/人/月；Enterprise 定制 | Teams/Enterprise 可额外购买 pooled credits，$40/1000 credits | 需同时评估 seat 成本和 credits 消耗速度 |
-| JetBrains AI Assistant | AI Free 免费；AI Pro EUR100/人/年；AI Ultimate EUR300/人/年 | AI Enterprise EUR720/人/年 | 支持额外购买 AI Credits；1 AI Credit 价值约 USD1 | 适合 JetBrains 用户，预算通常按年规划更合适 |
-| Continue | Starter 按量计费 $3/百万 Token | Team $20/席位/月，含 $10 credits；Company 定制 | 可自带模型或购买 frontier model credits | 平台团队可控性强，但需要内部维护能力 |
-| Cline | 工具本体免费 | 无强制 seat 订阅，团队治理依赖自建或配套平台 | 按所接模型服务商的推理成本付费，Cline 官方宣称不加价 | 预算高度依赖所选模型与使用习惯，适合高级用户 |
 
 #### 5.3.1 成本理解建议
 
 1. **订阅费不等于总成本**  
-   像 Claude Code、Continue、Cline 这类工具，真正的大头往往不是客户端本身，而是底层模型调用费用。
+   像 Claude Code 这类 Agent 工具，真正的大头往往不是客户端本身，而是底层模型调用费用。
 
 2. **Agent 工具比补全工具更需要预算管控**  
    Agent 会主动搜索、读文件、运行命令、执行测试，因此上下文更长、Token 消耗更高。
@@ -201,10 +188,6 @@ AI 编码工具正在从“个人提效插件”演进为“团队级研发基�
 | Claude Code | Claude Team | 标准席位 $25/人/月，年付 $20/人/月；Premium 席位 $125/人/月，年付 $100/人/月 | Enterprise 为 $20/席位 + API 用量 | Team 席位包含 Claude Code 使用权和更高使用量 | Enterprise 常见模式为 seat + API/网关按量；实际成本强依赖模型与自动化强度 | 采购时必须把 seat 费和模型费分开测算，否则容易低估总成本 |
 | Trae | 企业基础版 / 企业团队版 / 企业旗舰版 | 企业基础版 ¥49/席/月，1 人起购；企业团队版 ¥99/席/月，1 人起购；企业旗舰版 ¥199/席/月，10 人起购 | 官网当前公开页已展示多档企业价格 | 包含对应档位的 Tokens 配额：基础版 30M 会话 + 10M 补全；团队版 40M + 20M；旗舰版 50M + 40M | 超额与增购规则建议以官网最新控制台说明为准 | 重点比较审计日志、数据看板、知识库、CLI/插件形态以及起购人数限制 |
 | GitHub Copilot | Business | $19/人/月 | Enterprise $39/人/月 | 包含每席位的基础 premium requests 和企业治理能力 | 额外 premium requests 可按 $0.04/次增购 | 价格最透明，适合大规模标准化铺开和集中采购 |
-| Windsurf | Teams | $40/人/月 | Enterprise 定制 | 包含团队管理能力和基础 credits 体系 | 可购买 pooled credits，$40/1000 credits | 预算不能只看 seat 单价，还要看团队每月 credits 消耗 |
-| JetBrains AI Assistant | Organizations（AI Pro / Ultimate） | 团队通常按统一订阅包采购，常见公开价参考 AI Pro EUR100/人/年、AI Ultimate EUR300/人/年 | AI Enterprise EUR720/人/年 | 含固定 AI Credits 配额 | 可按需 top-up AI Credits；1 AI Credit 约值 USD1 | 如果团队本来就在用 JetBrains 全家桶，通常更容易纳入年度软件预算 |
-| Continue | Team | $20/席位/月，含 $10 credits/席位 | Company 定制 | 包含 seat 与基础 credits | 超出后按 token 或 frontier model credits 继续消耗 | 适合平台团队集中治理模型与模板，但需要有人持续维护 |
-| Cline | 无官方强制团队 seat | 无统一团队版 seat 定价 | 企业治理依赖自建平台或第三方网关 | 不适用 | 按所接模型供应商用量付费 | 更像“能力组件”而不是标准 SaaS 团队订阅，适合高级团队自建体系 |
 
 #### 5.3.3 团队版采购建议
 
@@ -213,8 +196,8 @@ AI 编码工具正在从“个人提效插件”演进为“团队级研发基�
 
 2. **按三类人群分配团队版更省钱**
    - 基础使用者：适合 Copilot Business、Cursor Teams 的基础能力；
-   - 中高频研发：适合 Cursor Teams、Windsurf Teams、JetBrains AI；
-   - 高阶自动化用户：适合 Claude Code Team / Enterprise、Continue Team、自建网关方案。
+   - 中高频研发：适合 Cursor Teams、Trae 企业团队版；
+   - 高阶自动化用户：适合 Claude Code Team / Enterprise、自建网关方案。
 
 3. **预算表建议拆成三层**
    - 软件 seat 成本；
@@ -397,94 +380,6 @@ claude
 - 若团队诉求是“人均提效 10%~20%”，Copilot 很合适；
 - 若诉求是“流程重构和任务自动化”，需要配合其他工具。
 
-#### 5.4.5 Windsurf
-
-**定位**  
-强调 AI 驱动开发流的一体化 IDE 方案，适合对 Agent 化体验有兴趣的团队。
-
-**优势**
-
-- 对话、理解、编辑联动体验较好；
-- 在现代 AI IDE 竞争中具备较强吸引力；
-- 对需要频繁在“说明需求 - 修改代码 - 回看结果”之间切换的研发有帮助。
-
-**不足**
-
-- 相比更成熟的老牌生态，团队级治理与组织沉淀能力需要结合实际试点；
-- 版本变化快，功能边界需要持续验证。
-
-**建议定位**
-
-- 作为 Cursor 的替代或对比试点对象；
-- 适合技术敏感型团队做小范围 A/B 试用。
-
-#### 5.4.6 JetBrains AI Assistant
-
-**定位**  
-更适合 JetBrains 用户群体的原生增强方案。
-
-**优势**
-
-- 无需改变主 IDE；
-- 对 Java、Kotlin、Go、Python 等 JetBrains 常见用户群体友好；
-- 与现有工作方式兼容性较好。
-
-**不足**
-
-- 如果团队希望做深度 Agent 化开发，其能力未必是首选；
-- 不同语言、不同版本体验可能有差异。
-
-**建议定位**
-
-- 适合以 IntelliJ IDEA、PyCharm、WebStorm 为主的团队；
-- 适合作为“不迁移 IDE”前提下的保守升级方案。
-
-#### 5.4.7 Continue
-
-**定位**  
-开源、可配置、可自定义模型与上下文接入的插件方案。
-
-**优势**
-
-- 灵活、开放，适合企业自控；
-- 可以接入自建模型或指定供应商；
-- 适合平台团队深度定制内部 AI 编码体系。
-
-**不足**
-
-- 配置复杂度较高；
-- 缺少“开箱即用”的统一体验；
-- 普通研发容易因为配置差异造成体验不一致。
-
-**建议定位**
-
-- 适合作为企业安全优先、自主可控优先的中台方案；
-- 不建议作为完全没有平台支持团队的首发工具。
-
-#### 5.4.8 Cline
-
-**定位**  
-更强调 Agent 执行能力的 VS Code 生态工具，常用于调用自选模型完成较复杂任务。
-
-**优势**
-
-- 执行能力强；
-- 适合“给目标 -> 自动探索 -> 自动修改 -> 自动验证”的工作流；
-- 模型接入灵活。
-
-**不足**
-
-- 配置、治理和成本控制难度偏高；
-- 上下文和 Token 消耗可能明显高于轻量工具；
-- 需要明确限制自动执行边界。
-
-**建议定位**
-
-- 适合作为高级用户和效率团队实验工具；
-- 适合复杂重构、批量改造、代码库迁移等专项任务。
-
----
-
 ## 6. 团队推荐选型方案
 
 ### 6.1 方案 A：标准化主力方案
@@ -502,7 +397,7 @@ claude
 
 ### 6.2 方案 B：高阶工程化方案
 
-**推荐组合：Cursor / JetBrains AI Assistant + Claude Code**
+**推荐组合：Cursor + Claude Code**
 
 适合后端、平台、基础设施、测试工程等工程自动化要求高的团队。
 
@@ -916,25 +811,11 @@ export ANTHROPIC_MODEL="company-qwen-coder"
    - 先在一个产品线、一个技术团队内试点；
    - 记录高频问题、无效 Prompt、成功案例，再逐步推广。
 
-### 12.6 JetBrains / Copilot / Continue 的配置建议
-
-#### JetBrains AI Assistant
-
-- 与现有 IDEA / WebStorm / PyCharm 项目模板一起管理；
-- 将 inspection、formatter、shared settings 统一下发；
-- 用团队共享 code style 和 live templates 保证 AI 输出更贴近现有工程。
-
-#### GitHub Copilot
+### 12.6 GitHub Copilot 配置建议
 
 - 明确哪些仓库、哪些语言启用；
 - 使用企业策略控制建议来源与权限范围；
 - 将其定位为“基础能力”而非“自动执行工具”。
-
-#### Continue
-
-- 由平台团队维护统一模型接入、上下文策略和模板；
-- 尽量不要让普通研发各自配置不同模型和不同索引规则；
-- 对私有化部署场景，优先做好访问控制和审计。
 
 ---
 
@@ -1152,8 +1033,7 @@ AI 很擅长生成“看起来合理”的代码、测试和文档，但并不�
 如果团队当前正准备开展 AI 编码工具调研并推动落地，可采用以下策略：
 
 1. **工具层**
-   - 主试点：Cursor、Claude Code、Trae；
-   - 补充对比：GitHub Copilot、Windsurf、JetBrains AI Assistant、Continue、Cline。
+   - 主试点与对比：Cursor、Claude Code、Trae、GitHub Copilot。
 
 2. **组织层**
    - 不只做工具评估，要同步建设 Prompt 模板、评审规则、知识库和安全红线。
