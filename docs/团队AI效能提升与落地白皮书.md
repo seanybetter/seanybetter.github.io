@@ -157,9 +157,43 @@ AI 编码工具正在从“个人提效插件”演进为“团队级研发基�
 | Continue | 开源插件 | 中 | 强调可配置、模型自选、私有化接入 | 低到中 | 高，可自建与自控 | 开源、灵活、适合平台团队二次定制 | 需要配置与维护，普通研发上手成本更高 |
 | Cline | VS Code 插件/Agent | 中到高 | 强 Agent 工作流、结合自有模型 API | 中到高 | 中到高，取决于模型与接入方式 | 自主执行能力强、模型灵活 | Token 消耗可能较高；配置和治理复杂 |
 
-### 5.3 分工具分析
+### 5.3 价格明细补充
 
-#### 5.3.1 Cursor
+> 说明：以下价格为本文更新时可查到的公开价格或公开计费规则，默认以美元计。不同地区税费、年付折扣、模型升级、额度包和企业协议可能导致实际采购价不同，正式采购请以官网、控制台或销售报价为准。  
+> 对于 Agent 类工具，务必区分两类成本：**工具订阅费** 与 **模型/API 按量费**。
+
+| 工具 | 个人版价格 | 团队/企业价格 | API/额外费用 | 采购备注 |
+|---|---|---|---|---|
+| Cursor | Hobby 免费；Pro $20/月；Pro+ $60/月；Ultra $200/月 | Teams $40/人/月；Enterprise 定制 | Teams 新计费模式下，超出内含额度后按 API 用量计费；Bugbot 额外 $40/人/月 | 适合做主力 IDE；重度用户需关注 API 超额费用 |
+| Claude Code | 通常随 Claude Pro / Max 使用：Pro $20/月，Max 5x $100/月，Max 20x $200/月 | Team 标准席位 $25/人/月或年付 $20/人/月；Premium 席位 $125/人/月或年付 $100/人/月；Enterprise 为 $20/席位 + API 用量 | 使用 Anthropic API 时，Sonnet 4.6 约 $3/百万输入 Token、$15/百万输出 Token；官方文档给出的团队均值约 $100~200/人/月 | 必须同时评估订阅与模型调用成本；自动化任务多时成本上升明显 |
+| Trae | 官方价格页公开展示为 Free 起步 | 企业/高级套餐需以控制台或销售报价为准 | 官方公开页未完整展示所有档位与额度 | 适合试点，但采购前应重点确认企业版能力与计费规则 |
+| GitHub Copilot | Free 免费；Pro $10/月；Pro+ $39/月 | Business $19/人/月；Enterprise $39/人/月 | 超出包含的 premium requests 后，可按 $0.04/次购买额外请求 | 价格透明，适合标准化大规模铺开 |
+| Windsurf | Free 免费；Pro $20/月；Max $200/月 | Teams $40/人/月；Enterprise 定制 | Teams/Enterprise 可额外购买 pooled credits，$40/1000 credits | 需同时评估 seat 成本和 credits 消耗速度 |
+| JetBrains AI Assistant | AI Free 免费；AI Pro EUR100/人/年；AI Ultimate EUR300/人/年 | AI Enterprise EUR720/人/年 | 支持额外购买 AI Credits；1 AI Credit 价值约 USD1 | 适合 JetBrains 用户，预算通常按年规划更合适 |
+| Continue | Starter 按量计费 $3/百万 Token | Team $20/席位/月，含 $10 credits；Company 定制 | 可自带模型或购买 frontier model credits | 平台团队可控性强，但需要内部维护能力 |
+| Cline | 工具本体免费 | 无强制 seat 订阅，团队治理依赖自建或配套平台 | 按所接模型服务商的推理成本付费，Cline 官方宣称不加价 | 预算高度依赖所选模型与使用习惯，适合高级用户 |
+
+#### 5.3.1 成本理解建议
+
+1. **订阅费不等于总成本**  
+   像 Claude Code、Continue、Cline 这类工具，真正的大头往往不是客户端本身，而是底层模型调用费用。
+
+2. **Agent 工具比补全工具更需要预算管控**  
+   Agent 会主动搜索、读文件、运行命令、执行测试，因此上下文更长、Token 消耗更高。
+
+3. **采购时建议按三档估算**
+   - 轻度使用者：以补全、问答、小修改为主；
+   - 中度使用者：日常开发 + 重构 + 测试生成；
+   - 重度使用者：复杂任务自动化、批量修改、长链路 Agent 执行。
+
+4. **团队测算建议**
+   - 先选 10~20 人试点；
+   - 连续统计 2~4 周工具活跃度、模型调用量、超额费用；
+   - 再决定是统一 seat 制，还是“基础 seat + 高阶按量”的混合模式。
+
+### 5.4 分工具分析
+
+#### 5.4.1 Cursor
 
 **定位**  
 AI 原生 IDE，适合把“补全、问答、重构、Agent 修改”放进一个统一开发环境。
@@ -188,7 +222,7 @@ AI 原生 IDE，适合把“补全、问答、重构、Agent 修改”放进一�
 - 作为团队日常主力 AI IDE；
 - 适合核心研发、全栈开发、快速需求迭代团队。
 
-#### 5.3.2 Claude Code
+#### 5.4.2 Claude Code
 
 **定位**  
 以终端、任务执行、仓库级自动化为特征的 AI 编码代理，适合更偏工程自动化和复杂任务处理的场景。
@@ -211,12 +245,57 @@ AI 原生 IDE，适合把“补全、问答、重构、Agent 修改”放进一�
 - 新人如果缺少工程经验，容易出现“会提问但不会验证”的问题；
 - 需要更严格的权限与命令执行约束。
 
+**价格与成本说明**
+
+- 个人使用通常基于 Claude Pro / Max；
+- 团队大规模使用时，常见成本结构是“席位费 + API/网关调用费”；
+- 官方文档给出的经验值是：团队使用 Sonnet 4.6 时，平均约 $100~200/人/月，但会因任务复杂度、并发实例数、自动化程度产生明显波动。
+
+**搭配国产大模型的方式**
+
+Claude Code 不必只能直连 Anthropic。对于国内团队，更常见也更实用的做法是：
+
+1. **通过 Anthropic 兼容接口接入国产模型**
+   - 典型方式是接到支持 Anthropic API-compatible endpoint 的国内模型平台或企业网关；
+   - 其中公开文档较完整的方案是 **阿里云百炼 / Model Studio 对接 Qwen**；
+   - 适合需要更好国内网络可达性、统一采购国产模型、或希望纳入本地云预算体系的团队。
+
+2. **通过企业统一 LLM Gateway 做模型路由**
+   - 企业可以在 Claude Code 前面加一层网关，将请求统一路由到 Qwen、DeepSeek、GLM、Kimi 等模型；
+   - 网关需要满足 Claude Code 的 Anthropic Messages 兼容要求，而不是只支持 OpenAI 兼容格式；
+   - 这种方式更适合对审计、预算、密钥轮换、供应商切换有要求的团队。
+
+3. **阿里云 Qwen 的典型配置示例**
+
+```bash
+export ANTHROPIC_BASE_URL="https://dashscope-intl.aliyuncs.com/apps/anthropic"
+export ANTHROPIC_API_KEY="YOUR_DASHSCOPE_API_KEY"
+export ANTHROPIC_MODEL="qwen3.5-plus"
+
+claude
+```
+
+4. **阿里云 Coding Plan 的典型配置示例**
+
+```bash
+export ANTHROPIC_BASE_URL="https://coding-intl.dashscope.aliyuncs.com/apps/anthropic"
+export ANTHROPIC_AUTH_TOKEN="YOUR_CODING_PLAN_API_KEY"
+export ANTHROPIC_MODEL="qwen3.5-plus"
+
+claude
+```
+
+5. **适用建议**
+   - 复杂工程任务：优先验证 Qwen-Plus / Qwen-Max / Qwen Coder 系列；
+   - 成本敏感或轻量任务：优先验证更轻量的 coder / flash 类模型；
+   - 对 DeepSeek、GLM、Kimi 等模型，建议优先通过企业统一网关接入并小范围试点，再决定是否作为团队默认模型。
+
 **建议定位**
 
 - 作为资深研发和平台团队的高阶工具；
 - 不一定适合作为全员统一入口，但很适合作为效率尖兵工具。
 
-#### 5.3.3 Trae
+#### 5.4.3 Trae
 
 **定位**  
 更强调中文体验和较低上手门槛的 AI 编码工具，适合面向国内团队推广。
@@ -244,7 +323,7 @@ AI 原生 IDE，适合把“补全、问答、重构、Agent 修改”放进一�
 - 作为中文团队的快速落地方案；
 - 适合与基础培训、Prompt 模板推广一起打包试点。
 
-#### 5.3.4 GitHub Copilot
+#### 5.4.4 GitHub Copilot
 
 **定位**  
 成熟的通用型 AI 编码助手，优势在于补全能力和广泛 IDE 兼容性。
@@ -273,7 +352,7 @@ AI 原生 IDE，适合把“补全、问答、重构、Agent 修改”放进一�
 - 若团队诉求是“人均提效 10%~20%”，Copilot 很合适；
 - 若诉求是“流程重构和任务自动化”，需要配合其他工具。
 
-#### 5.3.5 Windsurf
+#### 5.4.5 Windsurf
 
 **定位**  
 强调 AI 驱动开发流的一体化 IDE 方案，适合对 Agent 化体验有兴趣的团队。
@@ -294,7 +373,7 @@ AI 原生 IDE，适合把“补全、问答、重构、Agent 修改”放进一�
 - 作为 Cursor 的替代或对比试点对象；
 - 适合技术敏感型团队做小范围 A/B 试用。
 
-#### 5.3.6 JetBrains AI Assistant
+#### 5.4.6 JetBrains AI Assistant
 
 **定位**  
 更适合 JetBrains 用户群体的原生增强方案。
@@ -315,7 +394,7 @@ AI 原生 IDE，适合把“补全、问答、重构、Agent 修改”放进一�
 - 适合以 IntelliJ IDEA、PyCharm、WebStorm 为主的团队；
 - 适合作为“不迁移 IDE”前提下的保守升级方案。
 
-#### 5.3.7 Continue
+#### 5.4.7 Continue
 
 **定位**  
 开源、可配置、可自定义模型与上下文接入的插件方案。
@@ -337,7 +416,7 @@ AI 原生 IDE，适合把“补全、问答、重构、Agent 修改”放进一�
 - 适合作为企业安全优先、自主可控优先的中台方案；
 - 不建议作为完全没有平台支持团队的首发工具。
 
-#### 5.3.8 Cline
+#### 5.4.8 Cline
 
 **定位**  
 更强调 Agent 执行能力的 VS Code 生态工具，常用于调用自选模型完成较复杂任务。
@@ -746,6 +825,38 @@ AI 原生 IDE，适合把“补全、问答、重构、Agent 修改”放进一�
      - `docs/ai-guidelines.md`
    - 让 AI 在进入任务前能够快速读取团队约束。
 
+4. **搭配国产大模型的推荐配置方式**
+   - 推荐优先采用“Claude Code + Anthropic 兼容网关/国内模型平台”模式；
+   - 如果团队已有阿里云百炼，可优先试点 Qwen；
+   - 如果团队希望统一接入多种国产模型，可在公司内建设统一 LLM Gateway，再让 Claude Code 指向该网关。
+
+5. **国产模型接入的环境变量示例**
+
+```bash
+export ANTHROPIC_BASE_URL="https://dashscope-intl.aliyuncs.com/apps/anthropic"
+export ANTHROPIC_API_KEY="YOUR_API_KEY"
+export ANTHROPIC_MODEL="qwen3.5-plus"
+```
+
+如果是企业自建网关，可使用类似方式：
+
+```bash
+export ANTHROPIC_BASE_URL="https://llm-gateway.company.internal"
+export ANTHROPIC_AUTH_TOKEN="YOUR_GATEWAY_TOKEN"
+export ANTHROPIC_MODEL="company-qwen-coder"
+```
+
+6. **网关兼容性要求**
+   - 网关至少要兼容 Claude Code 所需的 Anthropic Messages 接口；
+   - 必须正确转发 `anthropic-version`、`anthropic-beta` 等请求头或等价字段；
+   - 如果只支持 OpenAI-compatible API，而不支持 Anthropic-compatible API，Claude Code 可能无法完整工作。
+
+7. **验证清单**
+   - 启动后使用 `/status` 检查 Base URL、模型名、认证方式是否生效；
+   - 用一个小仓库先测试：搜索文件、改 1~2 个文件、执行测试；
+   - 观察是否存在模型不支持工具调用、思考模式、长上下文、流式输出的问题；
+   - 若接入 Anthropic Messages 兼容网关后功能异常，可尝试设置 `CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS=1` 再验证。
+
 ### 12.5 Trae 配置建议
 
 1. **优先做好中文模板沉淀**
@@ -901,6 +1012,24 @@ AI 很擅长生成“看起来合理”的代码、测试和文档，但并不�
 - 按岗位建设模板库；
 - 按团队常见任务分类；
 - 每月复盘高频有效 Prompt。
+
+### 13.8 常见误区八：误以为 Claude Code 能直接接任何“OpenAI 兼容接口”
+
+很多团队在接国产模型时，容易把“OpenAI-compatible”与“Claude Code 可用”直接画等号。实际上，Claude Code 更依赖 **Anthropic Messages 兼容格式** 或经其文档支持的网关协议。
+
+如果兼容性不完整，常见问题包括：
+
+- 能聊天但不能稳定执行复杂任务；
+- 工具调用、上下文压缩、模型切换行为异常；
+- 某些请求头或 beta 字段被网关吞掉，导致功能缺失；
+- 成本统计、审计和限流信息不准确。
+
+**建议**
+
+- 接入前先确认网关是否满足 Claude Code 文档中的兼容要求；
+- 先做小仓试点，不要一上来就全员切换；
+- 对国产模型按“编码能力、长上下文能力、工具调用稳定性、成本”四项单独打分；
+- 保留回退路径，避免一次性完全替换。
 
 ---
 
