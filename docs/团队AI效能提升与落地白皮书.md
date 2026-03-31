@@ -191,6 +191,42 @@ AI 编码工具正在从“个人提效插件”演进为“团队级研发基�
    - 连续统计 2~4 周工具活跃度、模型调用量、超额费用；
    - 再决定是统一 seat 制，还是“基础 seat + 高阶按量”的混合模式。
 
+#### 5.3.2 团队版 / 企业版价格补充
+
+> 这一节专门面向采购、技术管理和平台团队。重点不是个人订阅价，而是团队落地时真正会影响预算和治理的字段：是否按 seat 收费、是否支持年付、是否包含额度、超额如何计费、企业治理能力是否需要额外升级。
+
+| 工具 | 团队版名称 | 团队版公开价格 | 企业版公开价格 | 是否包含基础额度 | 超额/增购方式 | 团队采购关注点 |
+|---|---|---|---|---|---|---|
+| Cursor | Teams | $40/人/月 | Enterprise 定制 | 包含基础能力与团队管理能力；新计费模式下还包含一定 agent usage | 超出后按 API 用量计费；Bugbot 如启用另加 $40/人/月 | 适合标准化部署，但要额外关注 agent 超额费用和 Bugbot 预算 |
+| Claude Code | Claude Team | 标准席位 $25/人/月，年付 $20/人/月；Premium 席位 $125/人/月，年付 $100/人/月 | Enterprise 为 $20/席位 + API 用量 | Team 席位包含 Claude Code 使用权和更高使用量 | Enterprise 常见模式为 seat + API/网关按量；实际成本强依赖模型与自动化强度 | 采购时必须把 seat 费和模型费分开测算，否则容易低估总成本 |
+| Trae | 团队/高级套餐 | 官网公开页未完整展示 | 需销售或控制台报价 | 公开资料不足 | 以官方最新控制台规则为准 | 建议试点前直接向官方确认 seat、额度、团队管理和数据策略 |
+| GitHub Copilot | Business | $19/人/月 | Enterprise $39/人/月 | 包含每席位的基础 premium requests 和企业治理能力 | 额外 premium requests 可按 $0.04/次增购 | 价格最透明，适合大规模标准化铺开和集中采购 |
+| Windsurf | Teams | $40/人/月 | Enterprise 定制 | 包含团队管理能力和基础 credits 体系 | 可购买 pooled credits，$40/1000 credits | 预算不能只看 seat 单价，还要看团队每月 credits 消耗 |
+| JetBrains AI Assistant | Organizations（AI Pro / Ultimate） | 团队通常按统一订阅包采购，常见公开价参考 AI Pro EUR100/人/年、AI Ultimate EUR300/人/年 | AI Enterprise EUR720/人/年 | 含固定 AI Credits 配额 | 可按需 top-up AI Credits；1 AI Credit 约值 USD1 | 如果团队本来就在用 JetBrains 全家桶，通常更容易纳入年度软件预算 |
+| Continue | Team | $20/席位/月，含 $10 credits/席位 | Company 定制 | 包含 seat 与基础 credits | 超出后按 token 或 frontier model credits 继续消耗 | 适合平台团队集中治理模型与模板，但需要有人持续维护 |
+| Cline | 无官方强制团队 seat | 无统一团队版 seat 定价 | 企业治理依赖自建平台或第三方网关 | 不适用 | 按所接模型供应商用量付费 | 更像“能力组件”而不是标准 SaaS 团队订阅，适合高级团队自建体系 |
+
+#### 5.3.3 团队版采购建议
+
+1. **先看 seat 价格，再看超额机制**  
+   很多工具的“团队版单价”只是入场费，真正的差异来自超额 token、premium requests、credits、网关转发或模型调用成本。
+
+2. **按三类人群分配团队版更省钱**
+   - 基础使用者：适合 Copilot Business、Cursor Teams 的基础能力；
+   - 中高频研发：适合 Cursor Teams、Windsurf Teams、JetBrains AI；
+   - 高阶自动化用户：适合 Claude Code Team / Enterprise、Continue Team、自建网关方案。
+
+3. **预算表建议拆成三层**
+   - 软件 seat 成本；
+   - 模型/API 成本；
+   - 安全治理与平台集成成本。
+
+4. **若团队超过 20 人，建议直接问销售四件事**
+   - 是否支持 SSO / SCIM / 审计日志；
+   - 是否有组织级预算上限；
+   - 是否支持自带模型或统一网关；
+   - 超额费用如何计算、是否能预警和限额。
+
 ### 5.4 分工具分析
 
 #### 5.4.1 Cursor
